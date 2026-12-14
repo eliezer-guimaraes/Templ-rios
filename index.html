@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Templários Relógios</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header id="hd"><a class="logo" href="#inicio"><img id="lp" src="assets/LOGOPRINCIPAL.png"
+                alt="Templários Relógios"><img id="lw" src="assets/LOGOWEBSITE.png" alt=""></a><button id="bg"
+            aria-label="Abrir menu"><i></i><i></i><i></i></button></header>
+    <div id="ov"></div>
+    <aside id="menu"><button class="x" aria-label="Fechar">✕</button>
+        <nav><a href="#inicio">Início</a><a href="#catalogo">Catálogo</a><a href="contato/index.html">Contato</a></nav>
+        <div class="soc"><a href="https://instagram.com" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="5" />
+                    <circle cx="12" cy="12" r="4" />
+                    <circle cx="17.5" cy="6.5" r=".6" fill="currentColor" />
+                </svg></a><a href="https://wa.me/5511999999999" target="_blank" aria-label="WhatsApp"><svg
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M3 21l1.6-4.8A9 9 0 1 1 8 19.6z" />
+                    <path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z" />
+                </svg></a><a href="https://facebook.com" target="_blank" aria-label="Facebook"><svg viewBox="0 0 24 24"
+                    fill="currentColor">
+                    <path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.5V11H7v4h2.5v6h4v-6H16l.5-4h-3V9c0-.6.4-1 1-1z" />
+                </svg></a></div>
+    </aside>
+    <section class="hero" id="inicio"><video src="assets/banner.mp4" autoplay muted loop playsinline></video></section>
+    <section class="sec" id="marcas">
+        <h2>Nossas marcas</h2>
+        <p>Escolha uma marca para ver os relógios.</p>
+        <div id="brands"></div>
+    </section>
+    <section class="sec" id="catalogo">
+        <h2>Catálogo</h2>
+        <p>Filtre e encontre o relógio ideal.</p>
+        <div class="cat">
+            <div class="fl"><label>Nome<input type="text" id="q" placeholder="Buscar relógio"></label>
+                <label>Valor: até <span id="pv">R$ 300</span><input type="range" id="pr" min="0" max="300" step="10"
+                        value="300"></label>
+                <div>
+                    <div class="ch" id="gn"><button class="on" data-g="">Todos</button><button
+                            data-g="Masculino">Masculino</button><button data-g="Feminino">Feminino</button></div>
+                </div>
+            </div>
+            <div class="grid" id="grid"></div>
+        </div>
+    </section>
+    <section class="sec" id="avaliacoes">
+        <h2>Quem comprou, recomenda</h2>
+        <p>Comentários de clientes.</p>
+    </section>
+    <div class="mq">
+        <div class="tr" id="tr"></div>
+    </div>
+    <footer>
+        <div class="fg">
+            <div><a class="logo" href="#inicio"><img src="assets/LOGOPRINCIPAL.png" alt="Templários Relógios"></a></div>
+            <div>
+                <h4>Links</h4><a href="#inicio">Início</a><a href="#catalogo">Catálogo</a><a
+                    href="contato/index.html">Contato</a>
+            </div>
+            <div>
+                <h4>Redes sociais</h4><a href="https://instagram.com" target="_blank">Instagram</a><a
+                    href="https://wa.me/5511999999999" target="_blank">WhatsApp</a><a href="https://facebook.com"
+                    target="_blank">Facebook</a>
+            </div>
+            <div>
+                <h4>Legal</h4><a href="#">Política de Privacidade</a><a href="#">Política de Uso</a>
+            </div>
+        </div>
+        <div class="cp">© 2026 Templários Relógios. Todos os direitos reservados.</div>
+    </footer>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
