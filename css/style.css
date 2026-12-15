@@ -219,17 +219,67 @@ header.sub {
 }
 
 .hero {
-    height: 80vh;
-    min-height: 780px;
+    position: relative;
+    height: 90vh;
+    min-height: 860px;
     border-radius: 0 0 15px 15px;
-    overflow: hidden;
+    overflow: visible;
     background: var(--p)
+}
+
+.hero-cards {
+    position: absolute;
+    z-index: 5;
+    left: 50%;
+    bottom: -90px;
+    width: 100vw;
+    height: 180px;
+    transform: translateX(-50%)
+}
+
+.hero-card-track {
+    height: 100%;
+    display: flex;
+    gap: 16px;
+    padding: 0 15px;
+    box-sizing: border-box;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 15px;
+    touch-action: pan-x;
+    scrollbar-width: none
+}
+
+.hero-card-track::-webkit-scrollbar {
+    display: none
+}
+
+.hero-card {
+    flex: 0 0 min(280px, calc((100vw - 62px) / 3));
+    height: 100%;
+    scroll-snap-align: center;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 12px 28px #00000024
+}
+
+.hero-card img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover
+}
+
+#marcas {
+    margin-top: 110px
 }
 
 .hero video {
     width: 100%;
     height: 100%;
-    object-fit: cover
+    object-fit: cover;
+    border-radius: 0 0 15px 15px
 }
 
 .sec {
@@ -256,7 +306,7 @@ header.sub {
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
     margin: 0 -5%;
-    padding: 0 5%;
+    padding: 18px calc(5% + 10px) 24px;
     -webkit-overflow-scrolling: touch
 }
 
@@ -265,18 +315,33 @@ header.sub {
 }
 
 .b {
-    flex: 0 0 150px;
+    position: relative;
+    overflow: hidden;
+    flex: 0 0 125px;
     scroll-snap-align: start;
     background: #fff;
     border: 2px solid transparent;
     border-radius: var(--r);
-    height: 120px;
+    height: 100px;
     cursor: pointer;
     display: grid;
     place-items: center;
     justify-items: center;
     align-items: center;
-    transition: border-color .5s, transform .5s var(--e)
+    transition: border-color .5s, box-shadow .5s
+}
+
+.b::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -70%;
+    width: 55%;
+    height: 100%;
+    background: linear-gradient(100deg, transparent, #fff, transparent);
+    transform: skewX(-20deg);
+    opacity: 0;
+    pointer-events: none
 }
 
 .b img {
@@ -292,15 +357,32 @@ header.sub {
 }
 
 .b:hover {
-    transform: translateY(-4px)
+    border-color: var(--g)
 }
 
 .b.on {
-    border-color: var(--g)
+    border-color: var(--g);
+    background: #000;
+    box-shadow: 8px 8px 18px #00000026
+}
+
+.b.on::after {
+    opacity: 1;
+    animation: brand-shine 2.8s ease-in-out infinite
 }
 
 .b.on img {
     opacity: 1
+}
+
+@keyframes brand-shine {
+    0% {
+        left: -70%
+    }
+    55%,
+    100% {
+        left: 125%
+    }
 }
 
 .cat {
@@ -418,7 +500,13 @@ header.sub {
 
 .ci h3 {
     font-size: 14px;
-    font-weight: 700
+    font-weight: 700;
+    min-height: 34px;
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2
 }
 
 .st {
@@ -649,20 +737,26 @@ footer {
 }
 
 .pg {
-    min-width: 0
+    min-width: 0;
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    align-items: start;
+    gap: 12px
 }
 
 .pg-thumbs {
     display: flex;
+    flex-direction: column;
     gap: 10px;
-    margin-top: 12px;
-    overflow-x: auto;
-    padding: 2px 2px 8px;
+    max-height: none;
+    overflow: visible;
+    padding: 2px;
     scrollbar-width: thin
 }
 
 .pg-thumb {
     flex: 0 0 72px;
+    width: 72px;
     height: 72px;
     padding: 3px;
     border: 2px solid transparent;
@@ -774,10 +868,23 @@ footer {
 }
 
 .reviews-title {
+    position: relative;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     gap: 16px
+}
+
+.reviews-title h2 {
+    width: 100%;
+    text-align: center;
+    margin: 0
+}
+
+.reviews-title span {
+    position: absolute;
+    right: 5px;
+    color: #777
 }
 
 .reviews-title span {
@@ -785,22 +892,28 @@ footer {
 }
 
 .review-card {
-    border-top: 1px solid #0001;
-    padding: 18px 0
+    margin: 10px 0;
+    padding: 10px;
+    border: 1px solid #0000000d;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 8px 24px #0000000a
 }
 
 .review-head {
+    position: relative;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 16px
+    gap: 12px;
+    padding: 10px 96px 10px 10px
 }
 
 .review-avatar {
-    width: 48px;
-    height: 48px;
-    flex: 0 0 48px;
+    width: 52px;
+    height: 52px;
+    flex: 0 0 52px;
     border-radius: 50%;
+    border: 2px solid #f2eadb;
     object-fit: cover
 }
 
@@ -815,7 +928,12 @@ footer {
 }
 
 .review-stars {
-    color: #c9a24b
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: #c9a24b;
+    white-space: nowrap;
+    font-size: 15px
 }
 
 .review-images {
@@ -845,7 +963,6 @@ footer {
 }
 
 .review-form input[type="text"],
-.review-form input[type="file"],
 .review-form textarea {
     width: 100%;
     box-sizing: border-box;
@@ -853,6 +970,42 @@ footer {
     border: 1px solid #0002;
     border-radius: 10px;
     font: inherit
+}
+
+.photo-upload {
+    width: min(180px, 100%);
+    height: 140px;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    border: 2px dashed #c9a24b;
+    border-radius: 12px;
+    background: #faf8f3;
+    cursor: pointer
+}
+
+.photo-upload input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none
+}
+
+.photo-upload svg {
+    width: 42px;
+    height: 42px;
+    fill: none;
+    stroke: #9a7a35;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round
+}
+
+.photo-upload span {
+    color: #777;
+    font-size: 13px;
+    opacity: .65
 }
 
 .star-rating {
@@ -935,20 +1088,56 @@ footer {
 
 @media(max-width:899px) {
     .hero {
-        height: 35vh;
+        height: 42vh;
         min-height: 0
+    }
+
+    .hero-cards {
+        bottom: -60px;
+        width: 100vw;
+        height: 120px
+    }
+
+    .hero-card-track {
+        gap: 10px
+    }
+
+    .hero-card {
+        flex-basis: calc((100% - 10px) / 2)
+    }
+
+    #marcas {
+        margin-top: 75px
     }
 
     .pd {
         width: 100%;
-        margin: 20px auto;
-        padding: 0 5px;
+        box-sizing: border-box;
+        margin: 15px auto;
+        padding: 0 15px;
         grid-template-columns: minmax(0, 1fr)
+    }
+
+    .pg {
+        grid-template-columns: 56px minmax(0, 1fr);
+        gap: 8px
+    }
+
+    .pg-thumbs {
+        max-height: none;
+        overflow: visible
+    }
+
+    .pg-thumb {
+        flex-basis: 56px;
+        width: 56px;
+        height: 56px
     }
 
     .reviews-title,
     .review-head {
-        align-items: flex-start
+        align-items: flex-start;
+        padding-right: 86px
     }
 
     .review-head {
@@ -960,8 +1149,8 @@ footer {
     }
 
     .review-stars {
-        width: 100%;
-        margin-left: 64px
+        width: auto;
+        margin-left: 0
     }
 
     .details-grid {
@@ -981,10 +1170,10 @@ footer {
 @media(min-width:900px) {
     #brands {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
         overflow: visible;
         margin: 0;
-        padding: 0
+        padding: 18px 10px 24px
     }
 
     .b {
